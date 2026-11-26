@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeux anniversaire Wissal 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6fb;--pink:#f58bb8;--pink-d:#d9467f;--pink-s:#ffd9e8;--lav:#c8b3f5;--lav-s:#ece4ff;--ink:#3b2455;--muted:#7a6592;--script:'Pacifico','Brush Script MT',cursive;--body:'Nunito','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);line-height:1.65;background:linear-gradient(160deg,var(--pink-s) 0%,var(--bg) 40%,var(--lav-s) 100%) fixed;min-height:100vh}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;bottom:-40px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 40px}
+section{padding:48px 0}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--pink-d)}
+h1{font-size:clamp(2.4rem,9vw,4rem);line-height:1.2}
+h2{font-size:clamp(1.7rem,6vw,2.3rem);text-align:center;margin-bottom:28px}
+.hero{text-align:center;padding-top:72px}
+.count{display:inline-block;margin-top:18px;padding:8px 22px;border-radius:999px;background:#fff;color:var(--muted);font-weight:800;box-shadow:0 6px 18px rgba(217,70,127,.15)}
+
+/* Écran d’ouverture */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(160deg,var(--pink-s),var(--lav-s));transition:opacity .8s,visibility .8s}
+#intro.gone{opacity:0;visibility:hidden}
+#intro p{color:var(--muted);font-weight:600}
+#intro h1{margin:10px 0 28px}
+#open{padding:16px 34px;border-radius:999px;background:var(--pink-d);color:#fff;font-weight:800;font-size:1.15rem;box-shadow:0 10px 24px rgba(217,70,127,.4);animation:wobble 2.4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}10%{transform:rotate(-5deg) scale(1.05)}20%{transform:rotate(5deg) scale(1.05)}30%{transform:rotate(0)}}
+
+/* Photos */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 20px}
+.polaroid{position:relative;background:#fff;padding:10px 10px 44px;border-radius:6px;box-shadow:0 8px 22px rgba(59,36,85,.14);transform:rotate(-2deg);transition:transform .3s}
+.polaroid:nth-child(even){transform:rotate(2.5deg)}
+.polaroid:hover{transform:rotate(0) scale(1.04)}
+.polaroid .ph{aspect-ratio:1;border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--pink-s),var(--pink-s) 12px,var(--lav-s) 12px,var(--lav-s) 24px);display:grid;place-items:center;color:var(--muted);font-weight:800;font-size:.85rem;text-align:center}
+.polaroid img,.polaroid video{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;font-size:.9rem;font-weight:600;color:var(--muted)}
+
+/* Cartes à retourner */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.flip{perspective:800px;height:140px}
+.flip .in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;display:grid;place-items:center;align-content:center;padding:14px;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;box-shadow:0 8px 20px rgba(59,36,85,.12)}
+.flip .f{background:linear-gradient(135deg,var(--pink),var(--lav));color:#fff;font-size:2rem}
+.flip .f small{font-size:.8rem;font-weight:800}
+.flip .b{background:#fff;transform:rotateY(180deg);font-weight:600;font-size:.95rem}
+
+/* Lettre */
+.letter{background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 10px 28px rgba(59,36,85,.12);border-top:8px solid var(--pink);white-space:pre-line;font-size:1.08rem}
+.sign{display:block;margin-top:18px;font-family:var(--script);color:var(--pink-d);font-size:1.5rem;text-align:right}
+
+/* Surprise */
+.surprise{text-align:center}
+.btn{padding:14px 28px;border-radius:999px;background:var(--lav);color:var(--ink);font-weight:800;box-shadow:0 8px 20px rgba(150,120,220,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+#bubble{min-height:3.2em;margin-top:22px;font-family:var(--script);font-size:1.5rem;color:var(--pink-d)}
+footer{text-align:center;color:var(--muted);font-weight:600;padding:30px 0 10px}
+
+.bq{text-align:center;min-height:430px}
+.bq img{display:block;margin:0 auto;width:min(340px,88%);height:auto;filter:drop-shadow(0 14px 18px rgba(217,70,127,.22))}
+h2::after{content:"✦ ✿ ✦";display:block;font-family:var(--body);font-size:.85rem;color:var(--lav);margin-top:4px}
+.polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:72px;height:22px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,179,245,.6)}
+.polaroid:nth-child(even)::before{background:rgba(245,139,184,.5);transform:translateX(-50%) rotate(3deg)}
+.env{display:block;margin:0 auto;font-size:3.6rem;line-height:1.2;animation:wobble 2.4s ease-in-out infinite}
+.env small{display:block;font-size:.9rem;color:var(--muted);font-weight:800;font-family:var(--body)}
+.letter{display:none}
+.letter.open{display:block;animation:unfold .9s both}
+@keyframes unfold{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.mbtn{position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#fff;font-size:1.4rem;box-shadow:0 8px 20px rgba(217,70,127,.3)}
+.mbtn.on{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+body.lock .mbtn{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#hearts{display:none}}
+</style>
+</head>
+<body class="lock">
+<div id="hearts" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div id="intro">
+  <div>
+    <p>Quelqu’un t’a préparé une surprise…</p>
+    <h1>Joyeux anniversaire <span id="n1"></span> !</h1>
+    <button id="open">Ouvrir mon cadeau 🎁</button>
+  </div>
+</div>
+
+<audio id="music" src="music.mp4" loop preload="auto"></audio>
+<button class="mbtn" id="mbtn" aria-label="Musique">🎵</button>
+
+<main>
+  <section class="hero">
+    <h1>Pour toi, <span id="n2"></span> 💕</h1>
+    <div class="count" id="count"></div>
+  </section>
+  <section class="bq"><h2>Un bouquet rien que pour toi</h2><img id="bqimg" alt="Un bouquet de tulipes qui s’ouvre" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></section>
+  <section><h2>Nos souvenirs</h2><div class="gallery" id="gallery"></div></section>
+  <section><h2>Pourquoi tu es spéciale</h2><div class="cards" id="cards"></div></section>
+  <section><h2>Une lettre pour toi</h2><button class="env" id="env">💌<small>Touche pour ouvrir ta lettre</small></button><div class="letter" id="lt"><span id="letter"></span><span class="sign" id="sign"></span></div></section>
+  <section class="surprise"><h2>Une petite surprise</h2><button class="btn" id="surprise">Clique ici 🎀</button><div id="bubble" aria-live="polite"></div></section>
+  <footer>Fait avec 💗 pour toi<br><button class="btn" id="again" style="margin-top:14px">Encore des confettis 🎉</button></footer>
+</main>
+
+<script>
+/* ============ À MODIFIER ICI ============ */
+const CONFIG = {
+  name: "Wissal",
+  from: "Ton amie Alae",
+  month: 11, day: 28,               // 28 novembre
+
+  /* PHOTOS : mets tes images dans un dossier "photos" à côté de ce fichier,
+     puis écris leur nom exact ici.
+     Les VIDÉOS (.mp4) se mettent au même endroit, dans la même liste. Ajoute ou supprime des lignes comme tu veux. */
+  photos: [
+    { src: "photos/photo1.jpeg", caption: "One of my favorite memories" },
+    { src: "photos/photo2.jpeg", caption: " Avec toi,chaque moment devient spécial" },
+    { src: "photos/photo3.jpeg", caption: "Une personne, mille souvenirs" },
+    { src: "photos/photo4.jpeg", caption: " Des moments simples,mais précieux." },
+    { src: "photos/photo5.jpeg", caption: "A little piece of us" },
+    { src: "photos/photo6.jpeg", caption: "Encore plus de souvenirs à venir" },
+    { src: "photos/video1.mp4", caption: "Un moment à revoir 🎬" }
+  ],
+
+  reasons: [
+    "Tu me fais rire même les jours où tout va mal.",
+    "Tu sais toujours quoi dire quand j’en ai besoin.",
+    "Parce que ma vie est plus belle avec toi dedans.",
+    "Tu es l’une des personnes les plus gentilles que je connaisse.",
+    "Avec toi, même les petits moments deviennent des souvenirs.",
+    "Tu es simplement toi, et c’est parfait."
+  ],
+
+  letter: "Sadi9aaa dyali,\n\nJoyeux anniversaire ! 🎂\n\nJe voulais t’offrir un petit cadeau qui te ressemble : doux, joyeux et plein de couleurs. Merci d’être là, de me faire rire et de rendre mes journées plus légères.\n\nQue cette nouvelle année t’apporte plein de belles surprises, de rires et de moments magiques. Tu mérites tout le bonheur du monde.\n\nJ’ai tellement de chance de t’avoir dans ma vie.I looooove uuu",
+
+  compliments: [
+    "Tu es adorable 🌸", "Le monde est plus doux avec toi dedans 💗", "Tu mérites tous les bonheurs du monde ✨",
+    "Ton rire est mon son préféré 🎶", "Tu es une vraie petite étoile ⭐"
+  ]
+};
+/* ============ FIN DE LA PARTIE À MODIFIER ============ */
+
+const $ = s => document.querySelector(s);
+document.title = "Joyeux anniversaire " + CONFIG.name + " 🎂";
+$("#n1").textContent = $("#n2").textContent = CONFIG.name;
+$("#letter").textContent = CONFIG.letter;
+$("#sign").textContent = "— " + CONFIG.from + " 💜";
+
+/* Photos : si l’image n’existe pas encore, un joli cadre « Ajoute ta photo » s’affiche */
+$("#gallery").innerHTML = CONFIG.photos.map(p =>
+  `<figure class="polaroid"><div class="ph">${/\.(mp4|webm|mov)$/i.test(p.src) ? `<video src="${p.src}" controls playsinline preload="metadata" onerror="this.remove()"></video>` : `<img src="${p.src}" alt="${p.caption}" onerror="this.remove()">`}<span style="position:absolute;z-index:-1">📷</span></div><figcaption>${p.caption}</figcaption></figure>`).join("");
+document.querySelectorAll(".polaroid .ph").forEach(ph => {
+  const img = ph.querySelector("img,video"), hint = ph.querySelector("span");
+  hint.style.cssText = "";
+  hint.textContent = "📷 Ajoute ta photo ou vidéo";
+  const show = () => hint.style.display = "none";
+  if (img) { ["load", "loadedmetadata"].forEach(ev => img.addEventListener(ev, show)); if ((img.complete && img.naturalWidth) || img.readyState > 0) show(); }
+});
+
+$("#cards").innerHTML = CONFIG.reasons.map(r =>
+  `<button class="flip" aria-label="Carte à retourner"><span class="in"><span class="f">💗<small>Touche-moi</small></span><span class="b">${r}</span></span></button>`).join("");
+document.querySelectorAll(".flip").forEach(b => b.addEventListener("click", () => b.classList.toggle("open")));
+
+/* Compte à rebours */
+(function () {
+  const now = new Date(), t = new Date(now.getFullYear(), CONFIG.month - 1, CONFIG.day);
+  const today = now.toDateString() === t.toDateString();
+  if (t < now && !today) t.setFullYear(t.getFullYear() + 1);
+  const d = Math.ceil((t - now) / 864e5);
+  $("#count").textContent = today ? "C’est aujourd’hui ! 🎉" : d <= 30 ? `Plus que ${d} jour${d > 1 ? "s" : ""} ✨` : "Un an de plus, un an plus belle 💕";
+})();
+
+/* Cœurs qui flottent */
+for (let i = 0; i < 14; i++) {
+  const h = document.createElement("span");
+  h.className = "heart";
+  h.textContent = ["🌸", "💗", "✨", "🌸", "💜", "🤍"][i % 6];
+  h.style.cssText = `left:${Math.random() * 100}%;animation-duration:${10 + Math.random() * 10}s;animation-delay:${-Math.random() * 15}s;font-size:${14 + Math.random() * 16}px`;
+  $("#hearts").append(h);
+}
+
+/* Confettis */
+function confetti(n = 150) {
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = $("#fx"), x = c.getContext("2d"), cols = ["#f58bb8", "#c8b3f5", "#ffd9e8", "#ffffff", "#ffcf70"];
+  c.width = innerWidth; c.height = innerHeight;
+  const p = Array.from({ length: n }, () => ({ x: innerWidth / 2, y: innerHeight * .6, vx: (Math.random() - .5) * 14, vy: -Math.random() * 16 - 4, s: 6 + Math.random() * 7, c: cols[Math.random() * 5 | 0], r: Math.random() * 6, vr: (Math.random() - .5) * .4 }));
+  let f = 0;
+  (function t() {
+    x.clearRect(0, 0, c.width, c.height);
+    p.forEach(q => { q.vy += .35; q.x += q.vx; q.y += q.vy; q.r += q.vr; x.save(); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.s / 2, -q.s / 2, q.s, q.s * .6); x.restore(); });
+    if (++f < 160) requestAnimationFrame(t); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+$("#open").addEventListener("click", () => {
+  $("#intro").classList.add("gone");
+  document.body.classList.remove("lock");
+  mu.volume = .5; mu.play().catch(() => {});
+  confetti(180);
+});
+$("#surprise").addEventListener("click", () => {
+  const list = CONFIG.compliments;
+  $("#bubble").textContent = list[Math.random() * list.length | 0];
+  confetti(80);
+});
+$("#again").addEventListener("click", () => confetti(180));
+
+/* Musique : démarre à l’ouverture du cadeau (bouton 🎵 pour couper) */
+const mu = $("#music"), mb = $("#mbtn");
+const etat = () => { mb.classList.toggle("on", !mu.paused); mb.textContent = mu.paused ? "🔇" : "🎵"; };
+mu.addEventListener("play", etat); mu.addEventListener("pause", etat);
+mb.addEventListener("click", () => mu.paused ? mu.play().catch(() => {}) : mu.pause());
+
+/* Le bouquet se met à pousser quand on arrive dessus */
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $("#bqimg").src = "tulipes.svg"; o.disconnect(); } }, { threshold: .3 }).observe($(".bq"));
+
+/* Lettre dans son enveloppe */
+$("#env").addEventListener("click", e => { e.currentTarget.style.display = "none"; $("#lt").classList.add("open"); confetti(70); });
+
+/* Pendant une vidéo, la musique se met en pause puis reprend */
+let reprise = false;
+document.querySelectorAll(".polaroid video").forEach(v => {
+  v.addEventListener("play", () => { reprise = !mu.paused; mu.pause(); });
+  v.addEventListener("pause", () => { if (reprise) { reprise = false; mu.play().catch(() => {}); } });
+});
+</script>
+</body>
+</html>
